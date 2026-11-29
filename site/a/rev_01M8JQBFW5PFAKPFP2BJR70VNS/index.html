@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="多项目并行时，相似群名容易让设计资料误入其他项目群。文章从群组识别、文件权限和发送前核对三个环节，说明研发团队如何降低误发风险，并结合飞函的相关能力建立可执行的协作边界。">
+    <title>多项目研发，如何避免设计资料发错群 · 飞函文章</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+  <meta name="content-bot-revision" content="rev_01M8JQBFW5PFAKPFP2BJR70VNS">
+<meta name="content-bot-fingerprint" content="cbf-v2:sha256:2c0efaa37b6812b40335a72b33981b89f0022bc0603f609f51213385cd5c705d">
+</head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="飞函文章首页"><img src="../../assets/feihan-mark.png" width="28" height="28" alt=""><span>飞函</span></a>
+        <a class="header-link" href="../../">全部文章 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <nav class="resource-nav" aria-label="资源导航">
+      <div class="shell nav-inner"><a href="../../">飞函资源</a><a href="../../">Articles</a></div>
+    </nav>
+    <main class="reading-page">
+      <article>
+        <header class="article-header">
+          <p class="article-kicker"><img src="../../assets/article-icon.svg" width="16" height="16" alt="">Article · 飞函</p>
+          <h1>多项目研发，如何避免设计资料发错群</h1>
+        </header>
+        <div class="prose"><p>同一支研发团队同时推进几个项目时，成员可能在一天内切换多个讨论群：一个群确认设计变更，另一个群处理测试问题。若群名只差一个项目代号，发送文件时选错群，设计资料就可能进入不该接收它的协作范围。即使很快撤回，也不能把“及时发现”当作主要防线。</p>
+<p>要降低误发风险，先把两个问题分开处理：**成员能否一眼认出接收对象？接收对象是否真的需要获得文件？**前者靠清晰的协作规则，后者靠文件权限和管理边界。</p>
+<h2>先让群组容易辨认</h2>
+<p>项目负责人可以统一群组命名：在群名开头固定项目代号，再标明用途，例如“设计评审”或“测试联调”。同一项目的正式群、临时群也应有明确区别。项目阶段结束后，及时整理不再使用的群，避免旧群长期占据搜索结果。</p>
+<p>发送者仍需做最后一次核对。尤其是从最近聊天列表选择群组、转发已有文件，或一次发送给多个对象时，应确认群名、项目代号及群成员范围。对设计图纸、方案文档等资料，可以把“先看接收对象，再发送”纳入团队评审与交付习惯。</p>
+<h2>让资料留在合适的权限范围</h2>
+<p>把设计资料直接作为群聊附件反复转发，容易形成多个副本，也增加了后续核对接收范围的工作量。更稳妥的做法是先明确文件归属项目及可访问人员，再决定如何在群内通知和讨论。</p>
+<p>飞函官方产品资料列有网盘共享空间，以及按成员或部门分配共享权限的能力；安全管理资料也列有按部门、角色或人员分配权限的方式。研发团队可据此规划项目资料的存放与授权：设计文件由对应项目成员访问，跨项目协作按实际需要单独确认范围，群聊负责承接讨论和提醒。具体设置应结合所用版本与部署方式核对。</p>
+<p><img src="./assets/project_boundary.webp" alt="设计资料按项目权限边界存放，再由对应群组承接协作讨论"></p>
+<h2>把核对动作放进日常流程</h2>
+<p>一套简短的发送流程比事后提醒更容易执行：</p>
+<ol>
+<li><strong>发起人确认归属</strong>：文件属于哪个项目，是否为当前可共享版本。</li>
+<li><strong>发送前确认对象</strong>：核对群名中的项目代号和用途；涉及跨项目资料时，再确认接收成员。</li>
+<li><strong>负责人定期整理</strong>：检查共享空间的成员权限、临时协作人员和已结束项目的访问范围。</li>
+<li><strong>出现误发时及时处理</strong>：通知项目负责人核实接收范围，按内部流程调整文件权限，并记录需要改进的群组命名或发送环节。</li>
+</ol>
+<p>这些动作不能保证误发永远不会发生，却能减少选错群的机会，并让资料访问范围有明确的管理依据。对多项目研发团队来说，协作速度来自顺畅的沟通；资料可控则要落实到每一次选群、授权和复核。</p>
+</div>
+      </article>
+      <a class="back-link" href="../../">← 返回文章首页</a>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><span>飞函</span><span>Articles</span></div></footer>
+  </body>
+</html>

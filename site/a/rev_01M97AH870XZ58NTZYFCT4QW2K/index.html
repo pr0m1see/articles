@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="从系统负责人的视角，梳理业务通知进群前的优先级判断、接收范围划定与上线检查方法，让需要处理的人及时看到消息，也让群聊保持可用。">
+    <title>业务通知进群前，如何定优先级和接收范围 · 飞函文章</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+  <meta name="content-bot-revision" content="rev_01M97AH870XZ58NTZYFCT4QW2K">
+<meta name="content-bot-fingerprint" content="cbf-v2:sha256:59111e3e8e9e7e00044f7baad56a95d0325df3dd2aaeb0954004adb13c40a753">
+</head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="飞函文章首页"><img src="../../assets/feihan-mark.png" width="28" height="28" alt=""><span>飞函</span></a>
+        <a class="header-link" href="../../">全部文章 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <nav class="resource-nav" aria-label="资源导航">
+      <div class="shell nav-inner"><a href="../../">飞函资源</a><a href="../../">Articles</a></div>
+    </nav>
+    <main class="reading-page">
+      <article>
+        <header class="article-header">
+          <p class="article-kicker"><img src="../../assets/article-icon.svg" width="16" height="16" alt="">Article · 飞函</p>
+          <h1>业务通知进群前，如何定优先级和接收范围</h1>
+        </header>
+        <div class="prose"><p>周一早上，订单系统把每笔状态变化都推入业务群。真正需要当班人员处理的异常夹在大量常规消息里；另一个涉及客户信息的通知，却被发给了整个部门。系统负责人在接通聊天群之前，应先回答两个问题：<strong>这条消息需要谁在什么时候采取什么动作？这些人需要看到多少信息？</strong></p>
+<h2>先按处理时限确定优先级</h2>
+<p>优先级不宜只看系统给出的“严重”标签。负责人应与业务方约定判断依据：不处理会造成什么后果、最晚何时必须处理、谁有权处置，以及通知是否只是供人知悉。</p>
+<p>可以先分成三类，再用真实业务样本校准：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>判断依据</th>
+<th>群内处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>立即处置</td>
+<td>正在影响业务，指定岗位需要尽快介入</td>
+<td>发给当班责任人所在的处理群，写明问题、处置入口和升级联系人</td>
+</tr>
+<tr>
+<td>限时跟进</td>
+<td>暂未中断业务，但须在约定时限内完成处理</td>
+<td>发给负责团队，标明截止时间和任务归属</td>
+</tr>
+<tr>
+<td>日常知悉</td>
+<td>无须即时动作，供相关人员了解进展</td>
+<td>汇总后发送，避免逐条挤占群聊</td>
+</tr>
+</tbody>
+</table>
+<p>“立即处置”应有明确的值班与升级安排。仅把消息标成高优先级，却没有人负责承接，不能缩短处理时间。反过来，重复告警若每次都按最高优先级推送，也会削弱真正紧急消息的辨识度。</p>
+<h2>再从处理责任划定接收范围</h2>
+<p>接收范围从具体动作倒推，而不是沿用系统里最宽的组织名单。先找直接处理人，再确定需要协同或审批的岗位；仅需了解结果的人，可接收处理完成后的摘要。岗位、项目或值班安排变化时，接收名单也要随之复核。</p>
+<p>通知内容同样要按范围收口。处理群可能需要订单编号和处置入口，管理群可能只需要异常数量与处理进度；客户资料、完整单据等细节应留在具有相应权限的业务系统中。跨部门通知尤其要检查群成员是否都具备查看该信息的必要性。</p>
+<p><img src="./assets/notification_decision_flow.webp" alt="业务通知按处理时限分级，再按岗位责任确定接收范围的流程示意图"></p>
+<h2>把规则写进上线检查</h2>
+<p>在系统接入前，为每类通知记录触发条件、优先级、接收群或岗位、消息字段、责任人和升级路径。选取正常、重复、误报、无人值班以及成员变动等样本，逐条检查：消息是否到达该到的人，是否暴露了多余信息，收到后能否找到下一步动作。</p>
+<p>飞函的即时通讯可承接业务群消息，其已读回执、重要消息和自定义机器人等能力，可用于具体通知场景的设计；按部门、角色、人员分配权限及通讯录可见范围等能力，则为范围管理提供支撑。实际接入时，仍需由系统负责人在业务系统侧确定触发与分发规则，并核对所用版本和部署环境中的可用能力。</p>
+<p>通知进群只是传递的开始。优先级对应处理时限，接收范围对应处理责任与信息边界；两者在接入前说清楚，群消息才更容易转化为可执行的工作。</p>
+</div>
+      </article>
+      <a class="back-link" href="../../">← 返回文章首页</a>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><span>飞函</span><span>Articles</span></div></footer>
+  </body>
+</html>

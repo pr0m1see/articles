@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="从告警送达、人工认领到系统恢复与复盘，梳理机器人消息和人工处置之间的责任边界，避免“已恢复”被误当作“已处理”。">
+    <title>自定义机器人发送告警后，人工接手与系统恢复消息怎样形成闭环 · 飞函文章</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+  <meta name="content-bot-revision" content="rev_01M99WY08SZJK9X5CTZET80K2J">
+<meta name="content-bot-fingerprint" content="cbf-v2:sha256:9cc081432ad4e1b6c7e0afb691300a90d0b45cd15d32add3b179e8df4c03dc90">
+</head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="飞函文章首页"><img src="../../assets/feihan-mark.png" width="28" height="28" alt=""><span>飞函</span></a>
+        <a class="header-link" href="../../">全部文章 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <nav class="resource-nav" aria-label="资源导航">
+      <div class="shell nav-inner"><a href="../../">飞函资源</a><a href="../../">Articles</a></div>
+    </nav>
+    <main class="reading-page">
+      <article>
+        <header class="article-header">
+          <p class="article-kicker"><img src="../../assets/article-icon.svg" width="16" height="16" alt="">Article · 飞函</p>
+          <h1>自定义机器人发送告警后，人工接手与系统恢复消息怎样形成闭环</h1>
+        </header>
+        <div class="prose"><p>凌晨，业务系统的自定义机器人向值班群发出异常告警。几分钟后，监控指标恢复，机器人又发来一条“已恢复”。如果群里没人明确认领、核对影响范围，第二条消息很容易让大家以为事情已经结束。可系统状态恢复，只说明监测条件发生了变化；谁处理过、业务是否恢复、是否需要补救，仍要由人确认。</p>
+<p>要让两条机器人消息形成闭环，关键是把<strong>系统状态</strong>和<strong>处置责任</strong>放进同一条可追踪的事件线。</p>
+<h2>告警先要有人接</h2>
+<p>告警消息至少应让值班人员看清异常对象、触发时间、影响线索和事件编号。事件编号用于关联后续更新；没有统一编号，同一故障的重复告警、人工回复和恢复通知就可能散落在群聊里。</p>
+<p>群内应约定明确的认领动作，例如由当班人员回复“已接手＋事件编号”，并说明下一次更新时间。超过约定时间无人认领，就按事先确定的值班规则提醒或升级。机器人负责送达与提示，负责人负责判断优先级、组织排查并记录处置进展。群里出现“收到”不等于已经有人承担处理责任。</p>
+<h2>恢复消息是一道核验关口</h2>
+<p>监控恢复时，机器人可以按同一事件编号发送恢复时间和恢复条件。但恢复通知不应自动结束人工处置。负责人还需核对业务功能、用户影响和待补救事项：指标回落后，积压任务是否处理完？是否还有用户需要通知？异常是否短暂反复？</p>
+<p>核验完成后，由负责人给出明确结论，例如“业务已验证恢复，事件关闭”或“监控已恢复，继续观察至某时”。如果告警在观察期再次触发，应沿用原事件继续更新，或说明为何新建事件，避免一串消息对应多个模糊结论。</p>
+<p><img src="./assets/incident_loop.webp" alt="告警、人工认领、系统恢复、人工核验关闭的四阶段闭环示意图"></p>
+<h2>在飞函中把消息用作协同入口</h2>
+<p>飞函即时通讯提供自定义机器人能力，可用于将外部系统的告警信息带入协同场景。团队可以围绕机器人消息约定认领、进展更新、恢复核验和关闭回复的格式，让相关人员在同一沟通上下文中接续处理。事件编号、超时升级和关闭条件需要由企业结合监控系统与值班流程自行设计；不能仅凭机器人发出“已恢复”消息，就认定这些处置动作已经完成。</p>
+<p>一次闭环应能回答四个问题：<strong>哪条告警触发了事件，谁接手了，系统何时恢复，谁确认业务可以结束处置。</strong> 当这些信息能按事件对应起来，机器人消息才从单向通知变成可交接、可复盘的协同线索。</p>
+</div>
+      </article>
+      <a class="back-link" href="../../">← 返回文章首页</a>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><span>飞函</span><span>Articles</span></div></footer>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="企业准备接入飞函 OpenAPI 时，应先明确调用身份、权限范围和运维责任，再依据当前开发者文档核对接入方式，避免上线后出现权限失控或故障无人承接。">
+    <title>接入飞函 OpenAPI 前，先厘清三类责任 · 飞函文章</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+  <meta name="content-bot-revision" content="rev_01M9CFAQQWDXDD7BP2W9K9VS1X">
+<meta name="content-bot-fingerprint" content="cbf-v2:sha256:dd2fa7c1350c2bf3802bb036eb22d8442a52eb25ef598d83ea13b7c51a66878f">
+</head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="飞函文章首页"><img src="../../assets/feihan-mark.png" width="28" height="28" alt=""><span>飞函</span></a>
+        <a class="header-link" href="../../">全部文章 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <nav class="resource-nav" aria-label="资源导航">
+      <div class="shell nav-inner"><a href="../../">飞函资源</a><a href="../../">Articles</a></div>
+    </nav>
+    <main class="reading-page">
+      <article>
+        <header class="article-header">
+          <p class="article-kicker"><img src="../../assets/article-icon.svg" width="16" height="16" alt="">Article · 飞函</p>
+          <h1>接入飞函 OpenAPI 前，先厘清三类责任</h1>
+        </header>
+        <div class="prose"><p>业务系统要把待办提醒送到飞函，开发团队往往先问“接口怎么调用”。但上线后更难回答的问题可能是：这次调用代表谁？它能接触哪些数据？提醒重复、失败或误发时，由谁处理？这些责任如果留到联调阶段再讨论，接口即使调通，也难以稳定交接。</p>
+<h2>先确认：谁在调用，谁为调用负责</h2>
+<p>企业应把<strong>操作人员、调用应用和业务负责人</strong>分开记录。开发人员负责实现接口，不意味着其个人身份应长期承担生产调用；应用能够发起请求，也不意味着它可以自行决定业务数据的使用范围。</p>
+<p>可以先为每个接入场景写一张简表：应用名称、用途、所属部门、业务负责人、技术负责人、运行环境，以及停用时的联系人。例如，待办提醒由哪个业务系统产生、谁批准将提醒送入飞函、人员离岗后由谁接管，都应有明确答案。测试与生产环境的身份也应分别管理，避免测试配置被带入正式流程。</p>
+<h2>再划定：允许做什么，能看到什么</h2>
+<p>权限梳理要从具体动作出发。待办提醒是否只需发送通知？是否需要读取组织或成员信息？接收对象如何确定？消息里是否包含敏感业务内容？逐项回答后，再对照<strong>当前飞函 OpenAPI 开发者文档</strong>，核对实际支持的接口、身份校验方式和权限要求。不要凭其他平台的接入经验推定飞函的接口行为。</p>
+<p>权限申请应说明用途、数据范围和有效期限，由业务负责人确认必要性，由平台管理人员按实际能力配置。接口能调用成功，只证明技术链路可用；还要检查错误的接收对象、过宽的数据范围和重复通知会带来什么后果。</p>
+<p><img src="./assets/access_boundary.webp" alt="调用应用、权限边界与运维责任之间的关系示意"></p>
+<h2>最后落实：上线后谁观察、谁处置、谁回收</h2>
+<p>接入清单还需要覆盖运行阶段：谁观察调用失败和异常增长，谁判断应重试还是暂停，谁处理误发，谁在应用下线或负责人变更时复核权限。若实际接入方式涉及凭据，还应指定保管、轮换、失效和泄露处置的负责人；具体操作以当前文档和企业内部制度为准。</p>
+<p>上线前不妨做一次交接演练：模拟一次通知失败、一次接收对象配置错误，以及一次应用停用。业务、开发、平台管理和运维人员能否各自找到应采取的动作，比一份“接口已联通”的记录更能说明接入是否准备充分。</p>
+<p>飞函 OpenAPI 的接入价值，最终体现在业务消息能否被合适的人可靠承接。先把身份、权限和运维责任写清楚，再进入接口实现与联调，后续变更才有依据，也更容易追溯问题。</p>
+</div>
+      </article>
+      <a class="back-link" href="../../">← 返回文章首页</a>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><span>飞函</span><span>Articles</span></div></footer>
+  </body>
+</html>

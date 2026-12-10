@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="从事项归属、入口规则、状态回写和异常处理入手，梳理多业务系统待办的统一承接方法，减少重复处理与责任断点。">
+    <title>多个系统推待办，如何确定唯一处理入口 · 飞函文章</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+  <meta name="content-bot-revision" content="rev_01M9F1QEZ86G13VAKHZ8RJV3FV">
+<meta name="content-bot-fingerprint" content="cbf-v2:sha256:0fe7b82b761894f6f56430ae5eb0ae60f949676e20cb7de20c0fda960238105a">
+</head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="飞函文章首页"><img src="../../assets/feihan-mark.png" width="28" height="28" alt=""><span>飞函</span></a>
+        <a class="header-link" href="../../">全部文章 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <nav class="resource-nav" aria-label="资源导航">
+      <div class="shell nav-inner"><a href="../../">飞函资源</a><a href="../../">Articles</a></div>
+    </nav>
+    <main class="reading-page">
+      <article>
+        <header class="article-header">
+          <p class="article-kicker"><img src="../../assets/article-icon.svg" width="16" height="16" alt="">Article · 飞函</p>
+          <h1>多个系统推待办，如何确定唯一处理入口</h1>
+        </header>
+        <div class="prose"><p>财务人员打开报销系统，看到一笔费用待审批；协同消息里有同一笔提醒，项目系统又推来一条待办。三个入口都能点，审批人却不知道哪一个才算正式处理。有人在消息里回复“同意”，业务系统的状态仍是“待审批”；另一位同事随后又处理了一次。</p>
+<p>问题不在提醒太多，而在同一事项出现了多个看似有效的处理入口。企业需要先确定：<strong>哪一个系统保存业务结果，哪一个入口允许执行处理动作，其余入口承担什么职责。</strong></p>
+<h2>先给事项一个共同身份</h2>
+<p>跨系统传递待办时，应为同一业务事项保留可关联的唯一标识，并明确事项类型、发起系统、当前处理人和状态。例如，一笔报销的审批记录由报销系统负责，即使它同时出现在工作台和聊天消息中，也应指向同一笔审批，而不是生成两项互不关联的任务。</p>
+<p>这个标识还要覆盖转交、退回和重新提交等变化。重新提交究竟延续原事项，还是开启新一轮审批，需要在业务规则中写清楚；否则，界面上合并了提醒，后台仍可能重复计数。</p>
+<h2>按事项决定唯一可操作入口</h2>
+<p>“统一入口”不等于把所有审批动作搬进一个页面。对需要专业校验、附件核对或复杂表单的事项，处理入口可以留在原业务系统；协同平台负责展示提醒和准确跳转。对经过评估、适合在协同界面完成的简单动作，才考虑让协同界面承接操作，并确保处理结果回写到业务系统。</p>
+<p>无论采用哪种方式，同一时刻只应有一个有效的处理路径。其他系统可以显示摘要和状态，但不要再提供含义相同、结果却不一定同步的“同意”“完成”按钮。</p>
+<p><img src="./assets/todo_entry_flow.webp" alt="多系统提醒去重后进入唯一处理路径，处理结果回到业务系统"></p>
+<h2>让状态跟着事项走</h2>
+<p>入口确定后，还要约定状态如何同步：谁可以处理、处理后由谁写入最终结果、提醒何时消失。重复推送应合并为同一事项；事项已完成但消息尚未更新时，旧入口应显示最新状态，避免再次提交。遇到系统暂时不可用或状态回写失败，应保留可排查的记录，并明确由哪个业务团队处理异常。</p>
+<p>实施时，可以先选一种高频事项试点，逐一核对“收到提醒、打开事项、执行动作、查看结果”的路径。观察重复待办、过期入口和处理结果不同步的情况，再扩展到其他系统。</p>
+<p>飞函可作为协同承接层的选型对象：结合工作台、即时通讯和自定义机器人等能力，评估如何集中呈现提醒并引导人员进入已确定的处理入口。具体连接方式、可执行动作和权限范围，应以当前部署版本及相应文档为准。真正需要统一的，是每一项业务的处理规则和结果归属；界面只是让这套规则更容易被执行。</p>
+</div>
+      </article>
+      <a class="back-link" href="../../">← 返回文章首页</a>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><span>飞函</span><span>Articles</span></div></footer>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="新业务入口接入飞函工作台前，IT与业务部门应明确入口内容、访问权限、技术连接、故障处理和下线各环节的责任，避免上线后出现无人维护的断点。">
+    <title>飞函工作台接入新业务入口：IT与业务如何分工 · 飞函文章</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+  <meta name="content-bot-revision" content="rev_01M9VXQ22BBERFQMPMH8EAJK3Y">
+<meta name="content-bot-fingerprint" content="cbf-v2:sha256:df9423833b47b393376f8b2c324e6246e4899a08f84eecec33f52130e810a399">
+</head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="飞函文章首页"><img src="../../assets/feihan-mark.png" width="28" height="28" alt=""><span>飞函</span></a>
+        <a class="header-link" href="../../">全部文章 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <nav class="resource-nav" aria-label="资源导航">
+      <div class="shell nav-inner"><a href="../../">飞函资源</a><a href="../../">Articles</a></div>
+    </nav>
+    <main class="reading-page">
+      <article>
+        <header class="article-header">
+          <p class="article-kicker"><img src="../../assets/article-icon.svg" width="16" height="16" alt="">Article · 飞函</p>
+          <h1>飞函工作台接入新业务入口：IT与业务如何分工</h1>
+        </header>
+        <div class="prose"><p>业务部门希望把报销入口放进飞函工作台，员工少找一个网址；IT部门则要确认入口指向哪里、谁能访问、故障由谁处理。双方如果只讨论“能不能放上去”，上线后很容易出现另一组问题：流程已改，入口说明没更新；人员调岗，原有访问权限没人复核；页面打不开，业务和IT互相转工单。</p>
+<p>接入前，应把“谁提出、谁维护、谁处理异常”写清楚。工作台可以承载业务入口，但入口进入统一位置，并不意味着底层业务系统的责任也转给了工作台维护方。</p>
+<h2>先确认入口的业务主人</h2>
+<p>业务部门应指定一名入口负责人，负责说明入口服务谁、解决什么事，并持续维护名称、说明、适用范围和办理指引。流程调整、表单停用或业务负责人变更时，由业务部门提出更新或下线需求。</p>
+<p>IT部门负责核对接入方式、目标地址、访问路径及技术依赖，评估入口变更是否影响现有工作台配置和运行。若入口连接外部业务系统，具体连接能力与实施方式应以实际部署环境和经核验的飞函文档为准，不应仅凭展示需求承诺可以打通。</p>
+<h2>用一张责任表覆盖上线后的动作</h2>
+<table>
+<thead>
+<tr>
+<th>维护事项</th>
+<th>业务部门负责</th>
+<th>IT部门负责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入口内容</td>
+<td>确认名称、说明、适用人群和办理指引，发现过期内容及时提出修改</td>
+<td>按确认后的内容实施配置，核对展示结果</td>
+</tr>
+<tr>
+<td>访问范围</td>
+<td>提出哪些岗位需要使用，并在人员或流程变化时复核需求</td>
+<td>按实际系统能力实施访问配置，核查与现有权限规则是否冲突</td>
+</tr>
+<tr>
+<td>目标系统变更</td>
+<td>提前告知流程、地址或服务时间的变化，安排业务验收</td>
+<td>评估连接与配置影响，安排技术变更和回退措施</td>
+</tr>
+<tr>
+<td>故障处理</td>
+<td>判断业务是否仍可办理，提供替代办理路径并通知使用者</td>
+<td>排查工作台入口、网络或连接环节，协同目标系统维护方定位</td>
+</tr>
+<tr>
+<td>停用与下线</td>
+<td>确认业务停止使用及历史指引的处理方式</td>
+<td>移除入口配置，检查失效链接和遗留访问范围</td>
+</tr>
+</tbody>
+</table>
+<p>这张表还需要补上姓名或岗位、联系渠道和响应时限。尤其要写明目标业务系统由谁运维：如果页面本身故障，工作台维护人员可以协助定位入口链路，但不能代替业务系统团队修复应用。</p>
+<p><img src="./assets/ownership_flow.webp" alt="新业务入口从内容确认、技术配置到使用和维护的责任流程示意图"></p>
+<h2>上线前走一遍真实使用路径</h2>
+<p>选一名目标岗位员工，从工作台找到入口，打开目标页面，完成一次典型办理动作。业务负责人核对名称和指引是否准确；IT人员核对访问路径与权限配置；目标系统维护方确认页面及业务流程正常。再用一个不在适用范围内的账号检查访问结果，避免只凭入口可见就推断目标系统权限正确。</p>
+<p>同时约定一个简单的变更动作：业务提出修改并确认内容，IT评估和实施配置，业务复验后再通知使用者。若入口即将停用，先确定替代路径和通知时间，再执行下线。这样，飞函工作台作为员工寻找业务服务的入口，才能在业务变化时保持指向准确、责任清楚。</p>
+</div>
+      </article>
+      <a class="back-link" href="../../">← 返回文章首页</a>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><span>飞函</span><span>Articles</span></div></footer>
+  </body>
+</html>

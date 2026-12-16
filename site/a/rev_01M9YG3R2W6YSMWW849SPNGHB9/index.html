@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="机器人把告警送进群后，业务系统仍需记录谁接单、处理到哪一步、何时验证完成。本文以故障告警为例，梳理通知状态与处置状态的边界，以及可追溯的状态流转方式。">
+    <title>机器人通知已发送，处置状态如何闭环 · 飞函文章</title>
+    <link rel="stylesheet" href="../../assets/styles.css">
+  <meta name="content-bot-revision" content="rev_01M9YG3R2W6YSMWW849SPNGHB9">
+<meta name="content-bot-fingerprint" content="cbf-v2:sha256:64eabc2ff4d87f6ca149a3549a140b07e16ccec0176c8ab1621781cfc04b3e1c">
+</head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="飞函文章首页"><img src="../../assets/feihan-mark.png" width="28" height="28" alt=""><span>飞函</span></a>
+        <a class="header-link" href="../../">全部文章 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <nav class="resource-nav" aria-label="资源导航">
+      <div class="shell nav-inner"><a href="../../">飞函资源</a><a href="../../">Articles</a></div>
+    </nav>
+    <main class="reading-page">
+      <article>
+        <header class="article-header">
+          <p class="article-kicker"><img src="../../assets/article-icon.svg" width="16" height="16" alt="">Article · 飞函</p>
+          <h1>机器人通知已发送，处置状态如何闭环</h1>
+        </header>
+        <div class="prose"><p>夜间监控发现设备异常，业务系统通过机器人把告警发进值班群。第二天复盘时，消息发送记录清清楚楚，却没人能回答：谁接了单？故障是否还在影响生产？问题由谁确认恢复？</p>
+<p>通知把信息送到了协作场所，但发送成功并不等于有人开始处理。若业务系统只保存一条“已发送”，后续的催办、交接和复盘都只能依赖聊天记录与口头说明。</p>
+<h2>先把通知和处置分成两条记录</h2>
+<p>一条告警至少涉及两个不同的问题：<strong>消息有没有发出去</strong>，以及<strong>业务问题有没有解决</strong>。前者可记录发送时间、目标会话、发送结果和关联的消息标识；后者应由业务系统记录责任人与处理进度。即使协作工具提供已读回执，“已读”也只能说明消息被查看，不能代替“已接单”或“已解决”。</p>
+<p>业务系统可以为每次告警建立唯一事件编号，让机器人通知、后续补充消息和处置记录都指向同一事件。这样，群里讨论的是同一个问题，业务系统保存的也是同一条处置链。</p>
+<h2>用明确的动作推动状态，而不是凭聊天推断</h2>
+<p>可按实际流程设计一组简洁的处置状态：</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>进入条件</th>
+<th>需要留下的记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>待接单</td>
+<td>告警事件创建，通知已发出或等待重试</td>
+<td>事件编号、触发时间、通知结果、值班范围</td>
+</tr>
+<tr>
+<td>处理中</td>
+<td>有人明确接单</td>
+<td>接单人、接单时间、初步判断、下一次更新时间</td>
+</tr>
+<tr>
+<td>待验证</td>
+<td>处理人提交恢复结果</td>
+<td>采取的措施、完成时间、验证责任人</td>
+</tr>
+<tr>
+<td>已关闭</td>
+<td>验证人确认问题解除</td>
+<td>验证结果、关闭时间、遗留事项</td>
+</tr>
+</tbody>
+</table>
+<p>如果告警被判为误报，也应由有权限的人员选择“误报关闭”并填写依据。转派、退回和重新打开同样要保留操作者、时间与原因，而不是覆盖上一条记录。</p>
+<p><img src="./assets/alert_status_flow.webp" alt="通知记录与业务处置状态分开保存，并通过同一事件关联的流程图"></p>
+<p>群消息可以承担提醒和协商，但状态变更应落到业务系统中的明确动作，例如“接单”“转派”“提交处理结果”“确认关闭”。即便团队允许从消息中的入口发起这些动作，也要由业务系统校验身份、权限和当前状态，再写入处置记录；不能把一句“我看一下”自动算作接单。</p>
+<h2>无人处理时，系统要知道何时再次行动</h2>
+<p>对待接单事件设置接单时限，并按业务严重程度确定提醒和升级规则。例如，超过时限仍无人接单时，业务系统先记录一次超时，再通知备班人员或负责人。重复发送应沿用原事件编号，同时记录每次通知尝试，避免把同一故障拆成多个看似独立的告警。</p>
+<p>接单后也可能停滞。因此，处理中可设置下一次更新时间；到期未更新时，系统提醒当前责任人，并按既定规则升级。通知失败、无人接单和处理超时是三种不同情况，分别记录，才能判断问题出在消息通道、责任分配还是处置过程。</p>
+<h2>飞函负责承接协作，业务系统负责保存结论</h2>
+<p>在使用飞函自定义机器人承接外部应用通知的场景中，可以把告警摘要、事件编号、影响范围和处理入口送到相应会话，方便值班人员及时讨论。飞函的消息与已读能力有助于发现信息是否被看到；接单、转派、验证和关闭等业务结论，仍应回写到业务系统，由它维护事件的最终状态。</p>
+<p>落地时，先选一类告警试行：明确谁有权接单、谁负责验证、超时通知谁，以及哪些状态变化必须留痕。复盘时同时查看通知记录和处置轨迹，才能回答“消息发出之后，事情到底有没有办完”。</p>
+</div>
+      </article>
+      <a class="back-link" href="../../">← 返回文章首页</a>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><span>飞函</span><span>Articles</span></div></footer>
+  </body>
+</html>
